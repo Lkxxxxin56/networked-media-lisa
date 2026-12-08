@@ -1,0 +1,29 @@
+{% extends "base.njk" %}
+
+{% block title %}Time Travel | Parallel New Yorks{% endblock %}
+
+{% block content %}
+<section class="time-machine">
+    <p>Your journey begins here</p>
+    <h1>Where in time will you land?</h1>
+    <div id="reel-window" aria-hidden="true">
+        <div id="period-reel">
+            {% for repeat in [1, 2, 3, 4] %}
+                {% for period in periods %}
+                    <div><strong>{{ period.name }}</strong><small>{{ period.years }}</small></div>
+                {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+    <p id="machine-status" role="status">Press the button to travel through New York.</p>
+    <div
+        id="journey-data"
+        data-username="{{ username }}"
+        data-offering="{{ offering }}"
+        data-category="{{ category }}"
+    ></div>
+    <a id="begin-quiz" class="btn-primary" href="/journey/quiz" hidden>Begin Your Day</a>
+    <button id="spin-button" class="btn-secondary" type="button">Travel Through Time</button>
+</section>
+<script src="/time-machine.js"></script>
+{% endblock %}

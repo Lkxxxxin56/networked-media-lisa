@@ -1,0 +1,51 @@
+{% extends "base.njk" %}
+
+{% block title %}Before Departure | Parallel New Yorks{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/form.css" />
+{% endblock %}
+
+{% block content %}
+<section class="offer">
+    <h1>Before Departure</h1>
+    <p class="page-intro">
+        Before you travel, bring one small trace of your New York with you.
+        It could be a place you return to, a memory you keep, an object you carry,
+        or a sensory detail that makes the city feel like home.
+    </p>
+    <p class="offer-example"><em>
+        Example: “I love exploring Koreatown at night. I would bring a photo of my
+        favorite little restaurant there.”
+    </em></p>
+
+    <form action="/offer" method="POST">
+        <label for="username">What should we call you?</label>
+        <input id="username" name="username" maxlength="40" required>
+        
+        <label for="offering-file">Upload an image for your offering (optional)</label>
+        <input id="offering-file" type="file" name="offeringFile" accept="image/*">
+        <p id="upload-message" role="alert" hidden></p>
+
+        <label for="category">What kind of trace are you bringing?</label>
+        <select id="category" name="category" required>
+            <option value="">Choose one</option>
+            <option value="place">A place</option>
+            <option value="object">An object I carry or keep</option>
+            <option value="taste">A taste: dish, snack, drink, etc.</option>
+            <option value="audio">A sound or song</option>
+        </select>
+
+        <label for="offering">Describe your offering in a few words.</label>
+        <input
+            id="offering"
+            name="offering"
+            maxlength="300"
+            required
+        ></input>
+
+        <button class="btn-primary" type="submit">Pack it!</button>
+    </form>
+</section>
+<script src="/offer.js"></script>
+{% endblock %}

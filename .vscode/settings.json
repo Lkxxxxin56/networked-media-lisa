@@ -58,7 +58,7 @@
     "chat.disableAIFeatures": false,
     "chat.editor.localAgent.enabled": false,
     "chat.extensionUnification.enabled": false,
-    "chat.viewSessions.enabled": false,
+    "chat.viewSessions.enabled": true,
     "chat.extensionTools.enabled": false,
     "chat.tools.autoExpandFailures": false,
     "chat.tools.confirmationCarousel.enabled": false,

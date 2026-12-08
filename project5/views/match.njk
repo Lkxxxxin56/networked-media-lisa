@@ -1,0 +1,80 @@
+{% extends "base.njk" %}
+
+{% block title %}Your Match | Parallel New Yorks{% endblock %}
+
+{% block content %}
+<section class="match" data-period-id="{{ period.id }}" data-character-name="{{ winner.name }}">
+    <p>{{ period.name }} · {{ period.years }}</p>
+    <h1>{{ username }}, you met {{ winner.name }}.</h1>
+    <p class="page-intro">After the choices you made across the city, your path led to {{ winner.name }} from <em>{{ winner.source }}</em>.</p>
+
+    <div class="exchange-layout">
+        <article class="exchange-card exchange-card-given">
+            <div class="exchange-image offering-image">
+                <img id="offering-preview" alt="Your uploaded offering" hidden>
+                <span id="offering-placeholder">A piece of your New York</span>
+            </div>
+            <small class="card-label">You brought</small>
+            <h2>{{ offering }}</h2>
+            <p>{{ winner.name }} notices what you brought and says: "{{ reaction }}"</p>
+        </article>
+
+        <div class="exchange-icon" aria-hidden="true">⇄</div>
+
+        <article class="exchange-card exchange-card-received gift-card" role="button" tabindex="0" aria-label="Reveal {{ winner.name }}'s gift">
+            <div class="gift-pending">
+                <div class="exchange-image"><img src="{{ winner.image }}" alt="{{ winner.name }}"></div>
+                <small class="card-label">You received</small>
+                <h2>{{ winner.name }}</h2>
+                <p>Something from their New York is waiting for you.</p>
+                <p class="card-label">Click this card to reveal the gift ↗</p>
+            </div>
+            <div class="gift-revealed" hidden>
+                <div class="exchange-image souvenir-image">
+                    {% if winner.souvenirImage %}
+                        <img src="{{ winner.souvenirImage }}" alt="{{ souvenir }}">
+                    {% else %}
+                        <span aria-hidden="true">✦</span>
+                    {% endif %}
+                </div>
+                <small class="card-label">You received</small>
+                <p>{{ winner.name }} gives you</p>
+                <h2>{{ souvenir }}</h2>
+                <p class="card-label">Their advice</p>
+                <p class="advice-text">“{{ advice }}”</p>
+            </div>
+        </article>
+    </div>
+
+    {% if contributions and contributions.length %}
+        <h2>How your day led here</h2>
+        <p>These were the choices that shaped your match. Here are the final character scores, from highest to lowest.</p>
+        <ol class="score-ranking">
+            {% for character in scoreRanking %}
+                <li class="{% if character.id == winner.id %}is-winner{% endif %}">
+                    <span>{{ loop.index }}. {{ character.name }}</span>
+                    <strong>{{ character.score }} points</strong>
+                </li>
+            {% endfor %}
+        </ol>
+        <p class="total-score">{{ winner.name }} received the highest score.</p>
+
+        <h3>Your choices</h3>
+        <ol>
+            {% for contribution in contributions %}
+                <li>
+                    <strong>{{ contribution.answer }}</strong>
+                    <p>
+                        {% for character in scoreRanking %}
+                            {{ character.name }} +{{ contribution.points[character.index] }}{% if not loop.last %} · {% endif %}
+                        {% endfor %}
+                    </p>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    <a class="btn-primary" href="/collective?period={{ period.id }}">Share your result</a>
+    <a class="btn-secondary" href="/offer">Begin Another Journey</a>
+</section>
+<script src="/match.js"></script>
+{% endblock %}

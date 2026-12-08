@@ -1,0 +1,249 @@
+/* Offering form and quiz */
+.offer,
+.quiz {
+    max-width: 620px;
+    margin: 80px auto;
+}
+
+/* The quiz has its own wider, yellow page treatment. */
+body:has(.quiz-page) {
+    background: var(--color-primary);
+    color: var(--color-bg);
+}
+
+body:has(.quiz-page) nav,
+body:has(.quiz-page) nav a,
+body:has(.quiz-page) nav .links .logo {
+    color: var(--color-bg);
+}
+
+body:has(.quiz-page) main {
+    width: 90%;
+    max-width: 1200px;
+}
+
+.quiz-page {
+    max-width: 1100px;
+    margin-top: 14px;
+    margin-bottom: 14px;
+}
+
+body:has(.quiz-page) nav {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.offer h1,
+.quiz h1 {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.offer > p,
+.quiz > p {
+    margin-bottom: 40px;
+    color: var(--color-bg);
+}
+
+.offer > p {
+    color: var(--color-intro);
+}
+
+.quiz-page > .quiz-progress {
+    margin: 0 0 8px;
+}
+.quiz > .quiz-time {
+    margin: 0 0 4px;
+    color: var(--color-bg);
+    font-weight: bold;
+}
+
+.quiz-page h1 {
+    font-size: clamp(30px, 3vw, 44px);
+    margin: 0 0 8px;
+}
+
+.offer-example {
+    padding: 18px;
+    border-left: 3px solid var(--color-primary);
+    line-height: 1.5;
+    font-style: italic;
+}
+
+.offer form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.offer label {
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+.offer input,
+.offer textarea,
+.offer select {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: var(--color-input);
+    color: var(--color-body);
+    font: inherit;
+}
+
+.offer textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.offer input:focus,
+.offer textarea:focus,
+.offer select:focus {
+    outline: 2px solid var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.offer button,
+.quiz button {
+    align-self: flex-start;
+    cursor: pointer;
+    margin-top: 24px;
+}
+
+.quiz form {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.quiz-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    background: var(--color-input);
+    color: var(--color-body);
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.quiz-option:hover,
+.quiz-option:has(input:checked) {
+    border-color: var(--color-primary);
+}
+
+.quiz-option input {
+    margin-top: 4px;
+    accent-color: var(--color-primary);
+}
+
+.question-scene {
+    position: relative;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.question-scene > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: calc(100vh - 240px);
+    object-fit: contain;
+}
+
+.scene-options {
+    position: absolute;
+    inset: 0;
+}
+
+.question-scene .quiz-option {
+    position: absolute;
+    width: min(18%, 170px);
+    margin: 0;
+    padding: 10px;
+    transform: translate(-50%, -50%);
+    font-size: 13px;
+}
+
+/* Scene option centers, in A/B/C/D order. */
+.scene-1-option-1 { left: 14.77%; top: 9.70%; }
+.scene-1-option-2 { left: 66.48%; top: 8.39%; }
+.scene-1-option-3 { left: 15.40%; top: 84.74%; }
+.scene-1-option-4 { left: 76.38%; top: 70.52%; }
+
+/* Afternoon: keep the four window scenes visible. */
+.scene-2-option-1 { left: 24%; top: 12%; }
+.scene-2-option-2 { left: 76%; top: 12%; }
+.scene-2-option-3 { left: 24%; top: 88%; }
+.scene-2-option-4 { left: 76%; top: 88%; }
+
+/* Evening: keep the guests and faces visible. */
+.scene-3-option-1 { left: 10%; top: 12%; }
+.scene-3-option-2 { left: 89%; top: 12%; }
+.scene-3-option-3 { left: 10%; top: 90%; }
+.scene-3-option-4 { left: 90%; top: 90%; }
+
+/* Night: keep the suitcase, stranger, and observers visible. */
+.scene-4-option-1 { left: 36%; top: 90%; }
+.scene-4-option-2 { left: 82%; top: 90%; }
+.scene-4-option-3 { left: 52%; top: 12%; }
+.scene-4-option-4 { left: 12%; top: 45%; }
+
+/* Midnight: place labels below the four invitation posters. */
+.scene-5-option-1 { left: 18%; top: 89%; }
+.scene-5-option-2 { left: 41%; top: 89%; }
+.scene-5-option-3 { left: 64%; top: 89%; }
+.scene-5-option-4 { left: 87%; top: 89%; }
+
+.quiz-page .btn-primary {
+    background: rgba(255, 248, 232, .78);
+    color: var(--color-bg);
+    border: 2px solid var(--color-bg);
+    border-radius: 999px;
+}
+
+.quiz-page .btn-primary:hover,
+.quiz-page .btn-primary:focus-visible {
+    background: rgba(254, 190, 38, .78);
+    color: var(--color-bg);
+}
+
+.quiz-page .quiz-option {
+    border-color: var(--color-bg);
+    background: transparent;
+    color: var(--color-bg);
+}
+
+.quiz-page .question-scene .quiz-option {
+    background: rgba(255, 255, 255, .82);
+}
+
+.quiz-page .quiz-option:hover,
+.quiz-page .quiz-option:has(input:checked) {
+    background: var(--color-primary);
+    border-color: var(--color-bg);
+}
+
+.quiz-page button {
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .offer,
+    .quiz {
+        margin: 50px auto;
+    }
+
+    .offer h1,
+    .quiz h1 {
+        font-size: 36px;
+    }
+}

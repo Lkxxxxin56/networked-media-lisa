@@ -1,0 +1,56 @@
+{% extends "base.njk" %}
+ 
+{% block title %}Start Your Journey In Parallel New Yorks{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/form.css" />{% endblock %}
+
+{% block content %}
+<section class="quiz quiz-page">
+    <p class="quiz-progress">{{ period.name }} ({{ period.years }}) | Question {{ questionIndex + 1 }} of 5</p>
+    <p class="quiz-time">{{ question.time }}</p>
+    <h1>{{ question.question }}</h1>
+    {# {% if scoreboard %}
+    <h2>Current scores</h2>
+        {% for character in scoreboard %}
+            <p>{{ character.name }}: {{ character.score }}</p>
+        {% endfor %}
+    {% endif %} #}
+
+    <form action="/journey/answer" method="POST">
+        <input type="hidden" name="period" value="{{ period.id }}">
+        <input type="hidden" name="username" value="{{ username }}">
+        <input type="hidden" name="offering" value="{{ offering }}">
+        <input type="hidden" name="category" value="{{ category }}">
+        <input type="hidden" name="questionIndex" value="{{ questionIndex }}">
+        {# hide a prev question that is already answered #}
+        {% for previousAnswer in answers %}
+            <input type="hidden" name="answer{{ loop.index0 }}" value="{{ previousAnswer }}">
+        {% endfor %}
+
+        {% if questionIndex < 5 %}
+            <div class="question-scene" data-coordinate-helper="scene{{ questionIndex + 1 }}">
+                <img src="/assets/scenes/scene{{ questionIndex + 1 }}.png" alt="An illustrated New York scene for the {{ question.time | lower }} question">
+                <div class="scene-options">
+                    {% for option in question.options %}
+                        <label class="quiz-option scene-option scene-{{ questionIndex + 1 }}-option-{{ loop.index }}">
+                            <input type="radio" name="answer" value="{{ loop.index0 }}" required>
+                            {{ option.label }}
+                        </label>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            {% for option in question.options %}
+                <label class="quiz-option">
+                    <input type="radio" name="answer" value="{{ loop.index0 }}" required>
+                    {{ option.label }}
+                </label>
+            {% endfor %}
+        {% endif %}
+
+        <button class="btn-primary" type="submit">
+            {% if questionIndex == 4 %}See Your Match{% else %}Next{% endif %}
+        </button>
+    </form>
+</section>
+<script src="/quiz.js"></script>
+{% endblock %}
