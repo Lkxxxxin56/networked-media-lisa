@@ -4,7 +4,18 @@
 
 {% block content %}
     <section class="hero">
-            <h1>Parallel New Yorks</h1>
+            <svg class="hero-map" viewBox="0 0 1000 600" fill="none" aria-hidden="true">
+                <path d="M-40 100 H100 Q150 100 150 150 V220 Q150 270 200 270 H800 Q850 270 850 320 V450 Q850 500 900 500 H1040" />
+                <path d="M-40 470 H70 Q110 470 110 430 V360 Q110 320 150 320 H830 Q900 320 900 250 V100 Q900 60 940 60 H1040" />
+                <g>
+                    <circle cx="150" cy="180" r="9" />
+                    <circle cx="350" cy="270" r="9" />
+                    <circle cx="650" cy="270" r="9" />
+                    <circle cx="850" cy="400" r="9" />
+                </g>
+            </svg>
+            <p class="card-label">EIGHT ERAS IN ONE CITY</p>
+            <h1>Parallel<br><span>New Yorks</span></h1>
             <p>An ordinary day, extraordinary encounters.</p>
             <div class="hero-actions">
             <a class="btn-primary" href="/offer">Start Your Journey</a>
@@ -12,16 +23,26 @@
             </div>
     </section>
 
-    <p class="intro-text">Parallel New Yorks is an interactive time-travel journey through the fictional characters who might inhabit New York across different eras. You bring a small piece of your own city with you, make a series of choices, and receive a character encounter shaped by the path you take. Every result is an imagined possibility, not a test with one correct answer.</p>
+    <div class="home-section intro-text">
+        <p class="card-label">A DIFFERENT NEW YORK IS ONE STOP AWAY</p>
+        <h2>Same city. A different story.</h2>
+        <p>Bring a small piece of your New York into another era. Follow your curiosity through five choices, meet a fictional New Yorker, and exchange what you brought for a keepsake and a little advice.</p>
+        <p class="page-intro">Every encounter is an imagined possibility. There is no single right route.</p>
+    </div>
 
     <section class="home-section" id="how-it-works">
+            <p class="card-label">YOUR JOURNEY, STOP BY STOP</p>
             <h2>How it works</h2>
             <div class="steps">
-                <div class="step"><h3>01 Pack something</h3><p>Offer a place, object, taste, or sound that carries a story from your New York.</p></div>
-                <div class="step"><h3>02 Choose a New York</h3><p>Step into one of eight historical or imagined versions of the city.</p></div>
-                <div class="step"><h3>03 Make your way</h3><p>Answer five questions about how you would spend your day there.</p></div>
-                <div class="step"><h3>04 Meet a character</h3><p>Your choices lead to one fictional New Yorker, who responds to what you brought.</p></div>
-                <div class="step"><h3>05 Join the collective</h3><p>Reveal your exchange card and explore the shared encounters left by other visitors.</p></div>
+                <div class="step"><span class="step-station" aria-hidden="true"></span><div><h3>01 Pack something</h3><p>Bring a place, object, taste, or sound from your New York.</p></div></div>
+                <div class="step"><span class="step-station" aria-hidden="true"></span><div><h3>02 Choose an era</h3><p>Pick one of eight New Yorks, from the Gilded City to the future.</p></div></div>
+                <div class="step"><span class="step-station" aria-hidden="true"></span><div><h3>03 Follow your day</h3><p>Make five choices as your story moves through the city.</p></div></div>
+                <div class="step"><span class="step-station" aria-hidden="true"></span><div><h3>04 Meet someone</h3><p>Your route leads to a fictional New Yorker shaped by your choices.</p></div></div>
+                <div class="step"><span class="step-station" aria-hidden="true"></span><div><h3>05 Make an exchange</h3><p>Reveal a keepsake and leave your encounter in the collective.</p></div></div>
+            </div>
+            <div class="hero-actions">
+                <a class="btn-primary" href="/offer">Begin at stop 01 →</a>
+                <a class="btn-secondary" href="/collective">Explore other journeys</a>
             </div>
         </section>
 

@@ -27,7 +27,7 @@
         {% endfor %}
 
         {% if questionIndex < 5 %}
-            <div class="question-scene" data-coordinate-helper="scene{{ questionIndex + 1 }}">
+            <div class="question-scene">
                 <img src="/assets/scenes/scene{{ questionIndex + 1 }}.png" alt="An illustrated New York scene for the {{ question.time | lower }} question">
                 <div class="scene-options">
                     {% for option in question.options %}
@@ -52,5 +52,4 @@
         </button>
     </form>
 </section>
-<script src="/quiz.js"></script>
 {% endblock %}

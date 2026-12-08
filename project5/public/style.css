@@ -26,10 +26,25 @@
 
 /* Base layout */
 body {
+    position: relative;
+    isolation: isolate;
     margin: 0;
     font-family: "BreeFont", serif;
     color: var(--color-body);
     background-color: var(--color-bg);
+}
+
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    min-height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(rgba(20, 20, 20, .90), rgba(20, 20, 20, .90)),
+        url("/assets/background.jpg") center / cover no-repeat;
 }
 
 h1 {
@@ -123,19 +138,49 @@ main {
 
 /* Home page */
 .hero {
+    position: relative;
+    isolation: isolate;
     text-align: center;
-    padding: 140px 0;
+    padding: 70px 0 40px;
+    overflow: hidden;
 }
 .hero h1 {
-    font-size: 64px;
+    font-size: clamp(64px, 9vw, 112px);
+    line-height: 1.1;
     margin: 0;
 }
+.hero h1 span { color: var(--color-primary); }
+.hero-map {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+.hero-map path {
+    stroke: var(--color-primary);
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+.hero-map path + path { opacity: .25; stroke-width: 3; }
+.hero-map circle { fill: var(--color-bg); stroke: var(--color-primary); stroke-width: 4; }
+.hero h1, .hero > p {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+}
+.hero h1 { padding: 0 24px; }
+.hero-actions { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px; text-align: center; }
+.hero .hero-caption { margin-top: 44px; font-size: 12px; line-height: 1.8; color: var(--color-intro); }
 .hero p {
     margin: 25px 0;
 }
 
 .home-section {
     padding: 60px 0;
+    text-align: center;
 }
 
 #how-it-works h2 {
@@ -143,33 +188,58 @@ main {
 }
 
 .intro-text{
-    color: var(--color-primary);
+    max-width: 640px;
+    margin: auto;
     text-align: center; 
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1.6;
 }
+.intro-text h2 { font-size: 36px; line-height: 1.2; }
+.intro-text .page-intro { font-size: 16px; }
+#how-it-works { border-top: 1px solid var(--color-border); }
+#how-it-works > .hero-actions { margin-top: 50px; }
 
 .steps {
     display: flex;
     flex-direction: column;
     width: 35%;
     margin: 0 auto;
-    gap: 42px;
+    gap: 0;
 }
 
 .step {
     position: relative;
-    text-align: center;
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding-bottom: 30px;
+    text-align: left;
 }
+.step h3 { margin: 4px 0 6px; color: var(--color-body); }
+.step p { margin: 0; color: var(--color-intro); line-height: 1.6; }
 
 .step:not(:last-child)::after {
-    content: "↓";
+    content: "";
     position: absolute;
-    bottom: -32px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: var(--color-primary);
-    font-size: 24px;
+    top: 34px;
+    bottom: -2px;
+    left: 18px;
+    width: 6px;
+    background: var(--color-primary);
+}
+
+.step-station {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 6px auto 0;
+    border: 5px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-bg);
 }
 
 .character-grid {
@@ -305,7 +375,7 @@ main {
     object-fit: contain;
 }
 .exchange-icon {
-    color: #f6d414;
+    color: var(--color-primary);
     font-size: 32px;
     font-weight: bold;
 }
@@ -317,7 +387,7 @@ main {
 
 /* Time machine */
 .time-machine { text-align: center; padding: 100px 0; }
-#reel-window { height: 70px; max-width: 320px; margin: 40px auto; overflow: hidden; border: 2px solid #f6d414; }
+#reel-window { height: 70px; max-width: 320px; margin: 40px auto; overflow: hidden; border: 2px solid var(--color-primary); }
 #period-reel div { height: 70px; display: flex; flex-direction: column; justify-content: center; }
 #period-reel strong { font-size: 20px; }
 #period-reel small { font-size: 14px; }

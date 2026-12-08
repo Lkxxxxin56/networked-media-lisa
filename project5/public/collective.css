@@ -5,37 +5,37 @@ main:has(.collective) { width: 80%; max-width: 1280px; }
 .map-art { position: relative; }
 .collective-map img { display: block; width: 100%; height: auto; }
 .map-stop { position: absolute; width: 22px; height: 22px; padding: 0; border: 3px solid #202020; border-radius: 50%; background: white; transform: translate(-50%, -50%); cursor: pointer; transition: transform 180ms ease, background-color 180ms ease; }
-.map-stop:hover, .map-stop:focus-visible, .map-stop.active { background: #f6d414; transform: translate(-50%, -50%) scale(1.6); outline: none; }
+.map-stop:hover, .map-stop:focus-visible, .map-stop.active { background: var(--color-primary); transform: translate(-50%, -50%) scale(1.6); outline: none; }
 /* SVG path stops run left to right across the top, then back along the bottom. */
-.map-stop-1 { left: 10.45%; top: 22.96%; }
-.map-stop-2 { left: 36.47%; top: 22.96%; }
-.map-stop-3 { left: 62.47%; top: 22.96%; }
-.map-stop-4 { left: 87.55%; top: 22.96%; }
-.map-stop-5 { left: 87.55%; top: 75.68%; }
-.map-stop-6 { left: 62.47%; top: 75.68%; }
-.map-stop-7 { left: 36.47%; top: 75.68%; }
-.map-stop-8 { left: 10.45%; top: 75.68%; }
+.map-stop-1 { left: 10.45%; top: 19.05%; }
+.map-stop-2 { left: 36.47%; top: 19.05%; }
+.map-stop-3 { left: 62.47%; top: 19.05%; }
+.map-stop-4 { left: 87.55%; top: 19.05%; }
+.map-stop-5 { left: 87.55%; top: 79.84%; }
+.map-stop-6 { left: 62.47%; top: 79.84%; }
+.map-stop-7 { left: 36.47%; top: 79.84%; }
+.map-stop-8 { left: 10.45%; top: 79.84%; }
 .period-title { margin: 0 0 18px; font-size: 20px; }
 .period-title span { color: #aaa; font-size: .55em; font-weight: normal; }
-.period-title.active { color: #f6d414; }
+.period-title.active { color: var(--color-primary); }
 .collective-carousel { position: absolute; left: 3%; right: 12%; top: 29%; bottom: 30%; padding: 16px; border: 1px solid #444; border-radius: 25px; display: flex; flex-direction: column; }
 .collective-period { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .collective-period[hidden] { display: none !important; }
 .collective-cards { display: flex; justify-content: center; height: 220px; }
 .card-pair { position: relative; min-width: 0; width: min(100%, 380px); height: 220px; margin: 0; padding: 0 8px 8px 0; border: 0; background: transparent; color: white; font: inherit; text-align: left; cursor: pointer; }
-.pair-card { position: absolute; inset: 0 8px 8px 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid #f6d414; background: #202020; font-size: 13px; line-height: 1.4; overflow: auto; overflow-wrap: anywhere; transition: transform 180ms ease; }
+.pair-card { position: absolute; inset: 0 8px 8px 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--color-primary); background: #202020; font-size: 13px; line-height: 1.4; overflow: auto; overflow-wrap: anywhere; transition: transform 180ms ease; }
 .pair-card strong { font-size: 18px; }
-.pair-card small { margin-top: auto; color: #f6d414; font-size: 11px; }
+.pair-card small { margin-top: auto; color: var(--color-primary); font-size: 11px; }
 .character-side { z-index: 2; }
 .visitor-side { z-index: 1; transform: translate(8px, 8px); background: #34301a; }
 .visitor-in-front .character-side { z-index: 1; transform: translate(8px, 8px); }
 .visitor-in-front .visitor-side { z-index: 2; transform: none; }
 .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-.carousel-controls button { border: 1px solid #777; background: #202020; color: #f6d414; font: inherit; padding: 4px 14px; cursor: pointer; }
+.carousel-controls button { border: 1px solid #777; background: #202020; color: var(--color-primary); font: inherit; padding: 4px 14px; cursor: pointer; }
 #carousel-status { text-align: center; color: #bbb; font-size: 12px; }
 .collective-help { color: #aaa; text-align: center; font-size: 14px; }
 .collective-empty { align-self: center; margin: auto; color: #aaa; }
-.card-pair:focus-visible, .carousel-controls button:focus-visible, .collective-carousel:focus-visible { outline: 2px solid #f6d414; outline-offset: 4px; }
+.card-pair:focus-visible, .carousel-controls button:focus-visible, .collective-carousel:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
 .carousel-controls button:hover { background: #34301a; }
 @media (max-width: 1199px) { .collective-carousel { position: relative; inset: auto; margin-top: 20px; } .collective-cards { height: 265px; } .card-pair { width: min(100%, 420px); height: 265px; } }
 @media (max-width: 600px) { .collective { padding: 50px 0; } }
