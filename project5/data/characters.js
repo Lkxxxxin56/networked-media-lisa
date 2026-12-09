@@ -45,7 +45,7 @@ const characters = [
     { id: 'max', name: 'Max', source: 'The Secret Life of Pets', period: '2010s', description: 'A loyal dog who likes familiar routines and friends.', souvenir: "Max's Collar Tag", advice: 'When everything changes, start by finding someone you trust.' },
 
     // 2020s: The City that Never Stops
-    { id: 'joe', name: 'Joe Gardner', source: 'Soul', period: '2020s', description: 'A music teacher chasing his dream of playing jazz.', souvenir: 'Handwritten Jazz Melody', advice: "Don't spend so much time waiting for your big moment that you miss the small ones happening right now." },
+    { id: 'joe', name: 'Joe Gardner', source: 'Soul', period: '2020s', description: 'A music teacher chasing his dream of playing jazz.', souvenir: 'A Slice of Pizza', advice: "Your spark is not one perfect thing to achieve. Notice the small moments that make you feel alive." },
     { id: 'mabel', name: 'Mabel Mora', source: 'Only Murders in the Building', period: '2020s', description: 'An observant artist drawn to a good mystery.', souvenir: 'Arconia Mural Fragment', advice: "When something doesn't add up, write down what you know before jumping to conclusions." },
     { id: 'nora', name: 'Nora Lin', source: 'Awkwafina Is Nora from Queens', period: '2020s', description: 'A spontaneous New Yorker who follows her own rhythm.', souvenir: 'Queens Food Recommendation Card', advice: "You don't need your whole life figured out. Start with something you're curious enough to try." },
     { id: 'lunella', name: 'Lunella Lafayette', source: 'Moon Girl and Devil Dinosaur', period: '2020s', description: 'A brilliant young inventor helping her neighborhood.', souvenir: 'Roller-Skate Gadget Blueprint', advice: "Don't wait until you have perfect materials. The best inventions often start with whatever you can find." },
@@ -108,25 +108,25 @@ const souvenirImageFiles = {
     holly: 'holly-cracker-jack-ring.jpeg',
     eloise: 'eloise-plaza-room-service-menu.png',
     jerry: 'jerry-superman-figurine.png',
-    rachel: 'rachel-central-perk-coffee-mug.jpeg',
+    rachel: 'rachel-central-perk-coffee-mug.png',
     carrie: 'carrie-column-clipping.jpeg',
     stuart: 'stuart-wasp-sailboat.jpeg',
-    blair: 'blair-crystal-headband.jpeg',
+    blair: 'blair-crystal-headband.png',
     alex: 'alex-miniature-steak.jpeg',
-    giselle: 'giselle-curtain-dress-fabric.jpeg',
-    ted: 'ted-architectural-sketch.jpeg',
-    auggie: 'auggie-astronaut-helmet-keychain.jpg',
+    giselle: 'giselle-curtain-dress-fabric.png',
+    ted: 'ted-architectural-sketch.png',
+    auggie: 'auggie-astronaut-helmet-keychain.png',
     peter: 'peter-web-shooter-miniature.jpg',
-    miles: 'miles-graffiti-sticker.jpeg',
-    max: 'max-collar-tag.jpeg',
-    joe: 'joe-handwritten-jazz-melody.jpeg',
+    miles: 'miles-graffiti-sticker.png',
+    max: 'max-collar-tag.png',
+    joe: 'joe-pizza-slice.jpeg',
     mabel: 'mabel-arconia-mural-fragment.jpeg',
-    nora: 'nora-queens-food-recommendation.jpeg',
+    nora: 'nora-queens-food-recommendation.png',
     lunella: 'lunella-roller-skate-gadget-blueprint.jpeg',
     miguel: 'miguel-multiverse-travel-watch.jpeg',
-    leeloo: 'leeloo-multipass.jpeg',
+    leeloo: 'leeloo-multipass.png',
     fry: 'fry-tin-of-anchovies.jpeg',
-    bender: 'bender-slurm-can.jpeg'
+    bender: 'bender-slurm-can.png'
 };
 
 characters.forEach(character => {

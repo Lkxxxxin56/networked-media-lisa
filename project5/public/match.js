@@ -19,7 +19,6 @@ localStorage.setItem('lastPeriod', match.dataset.periodId);
 function revealGift() {
     pendingGift.hidden = true;
     revealedGift.hidden = false;
-    giftCard.setAttribute('aria-label', `${characterName}'s gift revealed`);
 }
 
 giftCard.addEventListener('click', revealGift);

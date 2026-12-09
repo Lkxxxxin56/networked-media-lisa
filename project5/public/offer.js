@@ -8,8 +8,8 @@ offerForm.addEventListener('submit', event => {
     if (!file) return;
 
     event.preventDefault();
-    if (!file.type.startsWith('image/') || file.size > 1500000) {
-        uploadMessage.textContent = 'Choose an image smaller than 1.5 MB.';
+    if (!file.type.startsWith('image/') || file.size > 3000000) {
+        uploadMessage.textContent = 'Choose an image smaller than 3 MB.';
         uploadMessage.hidden = false;
         return;
     }

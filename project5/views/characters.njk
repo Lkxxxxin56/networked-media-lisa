@@ -8,13 +8,13 @@
     <h1>Hall of Fame</h1>
     <p class="page-intro">In the Hall of Fame, you can explore the fictional New Yorkers who belong to each version of the city. Filter by time period or sort the wall to browse them your way.</p>
 
-    <div class="character-controls" aria-label="Character wall controls">
+    <div class="character-controls">
         <label>
             Filter by period
             <select id="period-filter">
                 <option value="all">All periods</option>
                 {% for period in periods %}
-                    <option value="{{ period.years }}">{{ period.name }} · {{ period.years }}</option>
+                    <option value="{{ period.years }}">{{ period.name }}: {{ period.years }}</option>
                 {% endfor %}
             </select>
         </label>
@@ -22,19 +22,19 @@
         <label>
             Sort by
             <select id="character-sort">
-                <option value="name">Name</option>
+                <option value="name">Character name</option>
                 <option value="period">Time period</option>
                 <option value="source">Source</option>
             </select>
         </label>
 
-        <span id="character-count" aria-live="polite"></span>
+        <span id="character-count"></span>
     </div>
 
     <div class="character-grid" id="character-grid">
         {% for character in characters %}
             <article class="character" data-name="{{ character.name }}" data-source="{{ character.source }}" data-period="{{ character.period }}">
-                <img class="character-portrait" src="{{ character.image }}" alt="{{ character.name }}">
+                <img class="character-portrait" src="{{ character.image }}">
                 <h2>{{ character.name }}</h2>
                 <em>{{ character.source }}</em>
                 <p>{{ character.description }}</p>

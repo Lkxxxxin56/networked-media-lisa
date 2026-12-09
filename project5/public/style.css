@@ -43,7 +43,7 @@ body::before {
     z-index: -1;
     pointer-events: none;
     background:
-        linear-gradient(rgba(20, 20, 20, .90), rgba(20, 20, 20, .90)),
+        linear-gradient(rgba(20, 20, 20, .95), rgba(20, 20, 20, .95)),
         url("/assets/background.jpg") center / cover no-repeat;
 }
 
@@ -101,6 +101,15 @@ main {
     margin: auto;
 }
 
+main:has(.match) {
+    width: 50%;
+    max-width: none;
+}
+
+.match {
+    width: 100%;
+}
+
 /* Resuable components */
 .page-intro { 
     line-height: 1.6; 
@@ -145,7 +154,7 @@ main {
     overflow: hidden;
 }
 .hero h1 {
-    font-size: clamp(64px, 9vw, 112px);
+    font-size: 88px;
     line-height: 1.1;
     margin: 0;
 }
@@ -165,7 +174,7 @@ main {
 }
 .hero-map path + path { opacity: .25; stroke-width: 3; }
 .hero-map circle { fill: var(--color-bg); stroke: var(--color-primary); stroke-width: 4; }
-.hero h1, .hero > p {
+.hero h1, .hero-content > p {
     position: relative;
     width: fit-content;
     max-width: 100%;
@@ -173,7 +182,6 @@ main {
 }
 .hero h1 { padding: 0 24px; }
 .hero-actions { position: relative; width: fit-content; max-width: 100%; margin-inline: auto; padding: 8px; text-align: center; }
-.hero .hero-caption { margin-top: 44px; font-size: 12px; line-height: 1.8; color: var(--color-intro); }
 .hero p {
     margin: 25px 0;
 }
@@ -252,12 +260,13 @@ main {
 
 .character-portrait {
     display: block;
-    width: 60px;
-    height: 60px;
+    width: 100px;
+    height: 100px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    line-height: 60px;
+    line-height: 100px;
     text-align: center;
+    margin: 0 auto;
     border-radius: 50%;
     background: grey;
 }
@@ -265,13 +274,6 @@ main {
 .character {
     text-align: center;
 }
-.character-portrait {
-    width: 100px;
-    height: 100px;
-    line-height: 100px;
-    margin: 0 auto;
-}
-
 /* Results */
 .match {
     padding: 80px 0;
@@ -282,9 +284,13 @@ main {
 }
 
 .score-ranking {
-    max-width: 520px;
+    width: 100%;
+    max-width: none;
     padding: 0;
     list-style: none;
+}
+.match > ol {
+    width: 100%;
 }
 .score-ranking li {
     display: flex;
@@ -302,11 +308,15 @@ main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    gap: 20px;
-    margin: 40px 0;
+    width: 100%;
+    gap: 10px;
+    margin: 40px auto;
 }
 .exchange-card {
+    box-sizing: border-box;
     height: 520px;
+    width: 84%;
+    justify-self: center;
     padding: 30px;
     background: #202020;
     border: 1px solid var(--color-primary);
@@ -343,9 +353,12 @@ main {
     display: contents;
 }
 .exchange-image {
-    width: min(100%, 250px);
+    width: min(100%, 200px);
+    height: 200px;
     aspect-ratio: 1 / 1;
     align-self: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -353,13 +366,19 @@ main {
     color: #bbb;
     text-align: center;
 }
+.offering-image {
+    box-sizing: border-box;
+    border: 2px solid var(--color-primary);
+    border-radius: 0;
+}
 .exchange-image img:not([hidden]) {
     width: 100%;
     height: 100%;
     display: block;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
 }
-.offering-image span { padding: 20px; }
+.offering-image span { padding: 20px; text-align: center; }
 .exchange-card h2 { margin: 0; overflow-wrap: anywhere; }
 .exchange-card p { line-height: 1.5; }
 .advice-text {
@@ -367,21 +386,13 @@ main {
     font-size: inherit;
     line-height: 1.5;
 }
-.souvenir-image {
-    aspect-ratio: auto;
-    height: 180px;
-}
-.exchange-image.souvenir-image img:not([hidden]) {
-    object-fit: contain;
-}
 .exchange-icon {
     color: var(--color-primary);
     font-size: 32px;
     font-weight: bold;
 }
 .gift-card { cursor: pointer; }
-.gift-card:hover,
-.gift-card:focus-visible { transform: translateY(-6px); }
+.gift-card:hover { transform: translateY(-6px); }
 .gift-card { transition: transform 180ms ease; }
 .total-score { color: #aaa; }
 
@@ -399,15 +410,17 @@ main {
     .hero { padding: 90px 0; }
     .hero h1 { font-size: 44px; }
     nav { flex-wrap: wrap; gap: 15px; }
+    main:has(.match) { width: 90%; }
     .steps { width: 90%; }
     .exchange-layout { grid-template-columns: 1fr; }
+    .exchange-layout { width: 100%; gap: 20px; }
     .exchange-card-given,
     .exchange-card-received {
         grid-column: 1;
     }
     .exchange-card {
-        height: auto;
-        min-height: 520px;
+        height: 520px;
+        width: 100%;
     }
     .exchange-icon { justify-self: center; }
 }

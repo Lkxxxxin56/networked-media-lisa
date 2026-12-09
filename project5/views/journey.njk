@@ -28,7 +28,7 @@
 
         {% if questionIndex < 5 %}
             <div class="question-scene">
-                <img src="/assets/scenes/scene{{ questionIndex + 1 }}.png" alt="An illustrated New York scene for the {{ question.time | lower }} question">
+                <img src="/assets/scenes/scene{{ questionIndex + 1 }}.png">
                 <div class="scene-options">
                     {% for option in question.options %}
                         <label class="quiz-option scene-option scene-{{ questionIndex + 1 }}-option-{{ loop.index }}">

@@ -21,10 +21,10 @@ main:has(.collective) { width: 80%; max-width: 1280px; }
 .collective-carousel { position: absolute; left: 3%; right: 12%; top: 29%; bottom: 30%; padding: 16px; border: 1px solid #444; border-radius: 25px; display: flex; flex-direction: column; }
 .collective-period { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .collective-period[hidden] { display: none !important; }
-.collective-cards { display: flex; justify-content: center; height: 220px; }
-.card-pair { position: relative; min-width: 0; width: min(100%, 380px); height: 220px; margin: 0; padding: 0 8px 8px 0; border: 0; background: transparent; color: white; font: inherit; text-align: left; cursor: pointer; }
+.collective-cards { display: flex; justify-content: center; height: 280px; }
+.collective .card-pair { position: relative; min-width: 0; width: 220px !important; height: 280px !important; margin: 0; padding: 0 8px 8px 0; border: 0; background: transparent; color: white; font: inherit; text-align: left; cursor: pointer; }
 .pair-card { position: absolute; inset: 0 8px 8px 0; display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--color-primary); background: #202020; font-size: 13px; line-height: 1.4; overflow: auto; overflow-wrap: anywhere; transition: transform 180ms ease; }
-.pair-card strong { font-size: 18px; }
+.pair-card strong { align-self: center; margin: auto 0; font-size: 28px; line-height: 1.15; text-align: center; }
 .pair-card small { margin-top: auto; color: var(--color-primary); font-size: 11px; }
 .character-side { z-index: 2; }
 .visitor-side { z-index: 1; transform: translate(8px, 8px); background: #34301a; }
@@ -32,11 +32,10 @@ main:has(.collective) { width: 80%; max-width: 1280px; }
 .visitor-in-front .visitor-side { z-index: 2; transform: none; }
 .carousel-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
 .carousel-controls button { border: 1px solid #777; background: #202020; color: var(--color-primary); font: inherit; padding: 4px 14px; cursor: pointer; }
-#carousel-status { text-align: center; color: #bbb; font-size: 12px; }
 .collective-help { color: #aaa; text-align: center; font-size: 14px; }
 .collective-empty { align-self: center; margin: auto; color: #aaa; }
-.card-pair:focus-visible, .carousel-controls button:focus-visible, .collective-carousel:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
+.carousel-controls button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 4px; }
 .carousel-controls button:hover { background: #34301a; }
-@media (max-width: 1199px) { .collective-carousel { position: relative; inset: auto; margin-top: 20px; } .collective-cards { height: 265px; } .card-pair { width: min(100%, 420px); height: 265px; } }
+@media (max-width: 1199px) { .collective-carousel { position: relative; inset: auto; margin-top: 20px; } .collective-cards { height: 280px; } .collective .card-pair { width: min(100%, 220px) !important; height: 280px !important; } }
 @media (max-width: 600px) { .collective { padding: 50px 0; } }
 @media (prefers-reduced-motion: reduce) { .pair-card, .map-stop { transition: none; } }

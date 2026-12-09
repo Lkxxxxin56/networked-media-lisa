@@ -6,7 +6,7 @@
 <section class="time-machine">
     <p>Your journey begins here</p>
     <h1>Where in time will you land?</h1>
-    <div id="reel-window" aria-hidden="true">
+    <div id="reel-window">
         <div id="period-reel">
             {% for repeat in [1, 2, 3, 4] %}
                 {% for period in periods %}
@@ -15,7 +15,7 @@
             {% endfor %}
         </div>
     </div>
-    <p id="machine-status" role="status">Press the button to travel through New York.</p>
+    <p id="machine-status">Press the button to travel through New York.</p>
     <div
         id="journey-data"
         data-username="{{ username }}"

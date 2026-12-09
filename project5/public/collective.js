@@ -2,7 +2,6 @@ const stops = document.querySelectorAll('.map-stop');
 const sections = document.querySelectorAll('.collective-period');
 const titles = document.querySelectorAll('.period-title');
 const carousel = document.querySelector('.collective-carousel');
-const status = document.querySelector('#carousel-status');
 const defaultPeriod = document.querySelector('.collective').dataset.defaultPeriod;
 const savedPeriod = localStorage.getItem('lastPeriod');
 let currentPeriod = 0;
@@ -14,7 +13,6 @@ function showPeriod(period) {
     stops.forEach(stop => {
         const selected = stop.dataset.period === period;
         stop.classList.toggle('active', selected);
-        stop.setAttribute('aria-pressed', selected);
     });
 
     titles.forEach(title => {
@@ -35,10 +33,6 @@ function showPair() {
         pair.hidden = index !== currentPair;
     });
 
-    const periodName = titles[currentPeriod].textContent.trim();
-    status.textContent = pairs.length
-        ? `${currentPair + 1} / ${pairs.length} shared cards · ${periodName}`
-        : `No shared cards · ${periodName}`;
 }
 
 // Move through the shared visitor-character pairs for the selected period.
@@ -62,9 +56,6 @@ carousel.addEventListener('keydown', event => {
 document.querySelectorAll('.card-pair').forEach(pair => {
     pair.addEventListener('click', () => {
         const visitorInFront = pair.classList.toggle('visitor-in-front');
-        pair.setAttribute('aria-pressed', visitorInFront);
-        pair.querySelector('.character-side').setAttribute('aria-hidden', visitorInFront);
-        pair.querySelector('.visitor-side').setAttribute('aria-hidden', !visitorInFront);
     });
 });
 

@@ -1,26 +1,26 @@
 {% extends "base.njk" %}
 
 {% block title %}Collective Space | Parallel New Yorks{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="/collective.css">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/collective.css?v=portrait-1">{% endblock %}
 
 {% block content %}
 <section class="collective" data-default-period="{{ defaultPeriod }}">
     <h1>Collective New York</h1>
-    <p class="page-intro">Different days. Shared city. Follow the route through time and discover the characters visitors can meet in each version of New York.</p>
+    <p class="page-intro">This is a shared gallery of journeys visitors have completed. Each pair of cards shows the character someone met and what they brought from their own New York. Choose an era on the map to see that period's encounters.</p>
 
-    <div class="collective-map" aria-label="New York timeline map">
+    <div class="collective-map">
         <div class="map-art">
-        <img src="/assets/collective-map.svg" alt="Eight stops through New York's history">
-        <button class="map-stop map-stop-1" type="button" data-period-id="period1" data-period="1870–1900" aria-label="Show The Gilded City" aria-pressed="false"></button>
-        <button class="map-stop map-stop-2" type="button" data-period-id="period2" data-period="1920s–1940s" aria-label="Show Dreams and Hard Times" aria-pressed="false"></button>
-        <button class="map-stop map-stop-3" type="button" data-period-id="period3" data-period="1950s–1960s" aria-label="Show The Golden Age" aria-pressed="false"></button>
-        <button class="map-stop map-stop-4" type="button" data-period-id="period4" data-period="1990s" aria-label="Show The Sitcom City" aria-pressed="false"></button>
-        <button class="map-stop map-stop-5" type="button" data-period-id="period5" data-period="2000s" aria-label="Show The Pop Culture Capital" aria-pressed="false"></button>
-        <button class="map-stop map-stop-6" type="button" data-period-id="period6" data-period="2010s" aria-label="Show The City of Heroes" aria-pressed="false"></button>
-        <button class="map-stop map-stop-7" type="button" data-period-id="period7" data-period="2020s" aria-label="Show The City that Never Stops" aria-pressed="false"></button>
-        <button class="map-stop map-stop-8" type="button" data-period-id="period8" data-period="Future" aria-label="Show New New York" aria-pressed="false"></button>
+        <img src="/assets/collective-map.svg">
+        <button class="map-stop map-stop-1" type="button" data-period-id="period1" data-period="1870–1900"></button>
+        <button class="map-stop map-stop-2" type="button" data-period-id="period2" data-period="1920s–1940s"></button>
+        <button class="map-stop map-stop-3" type="button" data-period-id="period3" data-period="1950s–1960s"></button>
+        <button class="map-stop map-stop-4" type="button" data-period-id="period4" data-period="1990s"></button>
+        <button class="map-stop map-stop-5" type="button" data-period-id="period5" data-period="2000s"></button>
+        <button class="map-stop map-stop-6" type="button" data-period-id="period6" data-period="2010s"></button>
+        <button class="map-stop map-stop-7" type="button" data-period-id="period7" data-period="2020s"></button>
+        <button class="map-stop map-stop-8" type="button" data-period-id="period8" data-period="Future"></button>
         </div>
-    <div class="collective-carousel" role="region" aria-roledescription="carousel" aria-label="Encounters by time period" tabindex="0">
+    <div class="collective-carousel">
         {% for period in periods %}
             {% if period.id == 'period8' %}
                 {% set periodKey = 'Future' %}
@@ -32,37 +32,33 @@
                 <div class="collective-cards">
                     {% if period.pairs.length %}
                         {% for pair in period.pairs %}
-                            <button class="card-pair" type="button" data-pair-index="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %} aria-label="Switch {{ pair.character.name }} and {{ pair.journey.username }}'s cards" aria-pressed="false">
+                            <button class="card-pair" type="button" data-pair-index="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
                                 <span class="pair-card character-side">
-                                    <span class="card-label">You met</span>
+                                    <span class="card-label">A visitor named {{ pair.journey.username }} met</span>
                                     <strong>{{ pair.character.name }}</strong>
-                                    <span>{{ pair.character.source }}</span>
-                                    <span>{{ pair.character.souvenir or pair.character.description }}</span>
-                                    <small>Click to see the visitor's card ↗</small>
+                                    <span>who gives them {{ pair.character.souvenir or pair.character.description }}</span>
+                                    <small>Click to see what they brought ⇄</small>
                                 </span>
-                                <span class="pair-card visitor-side" aria-hidden="true">
-                                    <span class="card-label">Visitor's card</span>
-                                    <strong>{{ pair.journey.username }} brought</strong>
-                                    <span>{{ pair.journey.offering }}</span>
-                                    <span>{{ pair.journey.category }}</span>
-                                    <small>Click to return ↗</small>
+                                <span class="pair-card visitor-side">
+                                    <span class="card-label">{{ pair.journey.username }} brought</span>
+                                    <strong>{{ pair.journey.offering }}</strong>
+                                    <span>{{ pair.journey.category }} that's important to them </span>
+                                    <small>Click to return to the character ⇄</small>
                                 </span>
                             </button>
                         {% endfor %}
                     {% else %}
-                        <p class="collective-empty">No shared cards here yet.</p>
+                        <p class="collective-empty">No journeys have been shared in this era yet. Complete your journey to add the first pair of cards.</p>
                     {% endif %}
                 </div>
             </section>
         {% endfor %}
         <div class="carousel-controls">
-            <button type="button" id="previous-period" aria-label="Previous shared card">←</button>
-            <span id="carousel-status" aria-live="polite" aria-atomic="true"></span>
-            <button type="button" id="next-period" aria-label="Next shared card">→</button>
+            <button type="button" id="previous-period">←</button>
+            <button type="button" id="next-period">→</button>
         </div>
     </div>
     </div>
-    <p class="collective-help">Choose a time period, then use the arrows to browse shared card pairs.</p>
 </section>
-<script src="/collective.js"></script>
+<script src="/collective.js?v=portrait-1"></script>
 {% endblock %}

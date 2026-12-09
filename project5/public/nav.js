@@ -9,7 +9,6 @@ navLinks.forEach(link => {
 
     if (isCurrentPage) {
         link.classList.add('is-active');
-        link.setAttribute('aria-current', 'page');
     }
 
     link.addEventListener('click', () => {
